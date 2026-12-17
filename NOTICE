@@ -1,0 +1,46 @@
+PlaneTrack feed client: scope of the license and attribution
+
+The license text is in the file LICENSE (MIT).
+
+------------------------------------------------------------------------------
+Scope and attribution
+------------------------------------------------------------------------------
+
+This license covers the PlaneTrack feeder installer and its helpers:
+install.sh (served at https://planetrack.ai/install.sh), update.sh and
+uninstall.sh. install.sh carries this license text in its header, because it
+is the only file users download.
+
+PlaneTrack.ai wrote these scripts. Parts are adapted (rewritten, not copied
+verbatim) from two MIT-licensed projects, whose copyright lines appear above:
+
+  airplanes-live/feed       https://github.com/airplanes-live/feed (commit 0acbd7a, 2026-09-28)
+  adsbfi/adsb-fi-scripts    https://github.com/adsbfi/adsb-fi-scripts (commit 924872c, 2025-08-29)
+
+What was adapted:
+  - UUID handling: reuse a valid UUID from the UUID file, otherwise create one
+    from /proc/sys/kernel/random/uuid (create-uuid.sh)
+  - the readsb feed client: net-only readsb built with AIRCRAFT_HASH_BITS=12,
+    --net-beast-reduce-interval 0.5, --net-heartbeat 60, --net-ro-size 1280,
+    --net-ro-interval 0.2, a beast_in ... silent_fail input, --uuid-file
+    (update.sh, configure.sh, scripts/*-feed.sh)
+  - the mlat-client build in a Python venv (setuptools, pyasyncore when
+    asyncore is missing, wheel) and the mlat-client options --no-udp,
+    --uuid-file and --results beast,connect,127.0.0.1:30104 (update.sh,
+    configure.sh, scripts/*-mlat.sh)
+  - Radarcape detection (127.0.0.1:10003, radarcape_gps) and the hint that the
+    FR24 / RadarBox built-in decoders need a standalone decoder on port 30005
+
+------------------------------------------------------------------------------
+Software the installer downloads and builds (not part of these scripts)
+------------------------------------------------------------------------------
+
+install.sh fetches these from their official sources on the user's machine and
+builds them there. PlaneTrack does not redistribute them.
+
+  readsb        https://github.com/wiedehopf/readsb       GPL-3.0-or-later
+                (pinned: tag v3.16.21, commit 321931802d89f1695a38f6dfb0a64ba5c1211be4)
+  mlat-client   https://github.com/wiedehopf/mlat-client  GPL-3.0-or-later
+                (pinned: commit 28ae4f7409c9dfddd2bb8984baadce5d31fdc8e3)
+  setuptools, wheel (pypi.org)                            MIT
+  pyasyncore (pypi.org, Python 3.12 and later)            Python Software Foundation License 2.0

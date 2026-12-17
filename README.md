@@ -106,7 +106,7 @@ The feed sends nothing else from the machine.
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE). Parts of the installer (UUID handling, the readsb feed options, the mlat-client build steps and the decoder hints) are adapted from [airplanes-live/feed](https://github.com/airplanes-live/feed) and [adsbfi/adsb-fi-scripts](https://github.com/adsbfi/adsb-fi-scripts), both MIT.
+MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Parts of the installer (UUID handling, the readsb feed options, the mlat-client build steps and the decoder hints) are adapted from [airplanes-live/feed](https://github.com/airplanes-live/feed) and [adsbfi/adsb-fi-scripts](https://github.com/adsbfi/adsb-fi-scripts), both MIT.
 
 readsb and mlat-client are GPL-3.0-or-later. The installer downloads their source from GitHub and builds it on your machine; this repository does not contain or redistribute their code.
 
